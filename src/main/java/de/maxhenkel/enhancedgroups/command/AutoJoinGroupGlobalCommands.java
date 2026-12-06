@@ -3,8 +3,8 @@ package de.maxhenkel.enhancedgroups.command;
 import com.mojang.brigadier.context.CommandContext;
 import de.maxhenkel.admiral.annotations.Command;
 import de.maxhenkel.admiral.annotations.Name;
-import de.maxhenkel.admiral.annotations.RequiresPermission;
-import de.maxhenkel.enhancedgroups.EnhancedGroupPermissionManager;
+import de.maxhenkel.admiral.annotations.RequiresFabricPermission;
+import de.maxhenkel.enhancedgroups.EnhancedGroupPermissions;
 import de.maxhenkel.enhancedgroups.EnhancedGroups;
 import de.maxhenkel.enhancedgroups.config.PersistentGroup;
 import net.minecraft.commands.CommandSourceStack;
@@ -12,8 +12,8 @@ import net.minecraft.network.chat.Component;
 
 import java.util.UUID;
 
-@RequiresPermission(EnhancedGroupPermissionManager.AUTO_JOIN_GROUP_GLOBAL_PERMISSION_STRING)
 @Command({AutoJoinGroupCommands.AUTOJOINGROUP_COMMAND, "global"})
+@RequiresFabricPermission(value= EnhancedGroupPermissions.AUTO_JOIN_GROUP_GLOBAL_PERMISSION_STRING, level = 2)
 public class AutoJoinGroupGlobalCommands {
 
     @Command("set")

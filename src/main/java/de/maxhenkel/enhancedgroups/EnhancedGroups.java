@@ -26,15 +26,12 @@ public class EnhancedGroups implements ModInitializer {
     public static PersistentGroupStore PERSISTENT_GROUP_STORE;
     public static AutoJoinGroupStore AUTO_JOIN_GROUP_STORE;
 
-    public static EnhancedGroupPermissionManager PERMISSION_MANAGER;
-
     @Override
     public void onInitialize() {
         Path configFolder = Paths.get(".", "config").resolve(MOD_ID);
         CONFIG = ConfigBuilder.builder(CommonConfig::new).path(configFolder.resolve("%s.properties".formatted(MOD_ID))).build();
         PERSISTENT_GROUP_STORE = new PersistentGroupStore(configFolder.resolve("persistent-groups.json").toFile());
         AUTO_JOIN_GROUP_STORE = new AutoJoinGroupStore(configFolder.resolve("auto-join-groups.json").toFile());
-        PERMISSION_MANAGER = new EnhancedGroupPermissionManager();
 
         CommandRegistrationCallback.EVENT.register((dispatcher, registryAccess, environment) -> MinecraftAdmiral.builder(dispatcher, registryAccess)
                 .addCommandClasses(
@@ -44,7 +41,6 @@ public class EnhancedGroups implements ModInitializer {
                         InstantGroupCommands.class,
                         PersistentGroupCommands.class
                 )
-                .setPermissionManager(PERMISSION_MANAGER)
                 .addArgumentTypes(argumentTypeRegistry -> argumentTypeRegistry.register(Group.Type.class, new GroupTypeArgumentSupplier(), new GroupTypeArgumentTypeSupplier()))
                 .build());
         GroupSummaryEvents.init();

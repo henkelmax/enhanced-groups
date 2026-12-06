@@ -17,7 +17,8 @@ dependencies {
     runtimeOnly "de.maxhenkel.voicechat:voicechat-api:${voicechat_api_version}:fabric-stub"
     runtimeOnly "maven.modrinth:simple-voice-chat:fabric-${voicechat_mod_version}"
 
-    include(implementation("maven.modrinth:admiral:${admiral_version}+fabric"))
+    //include(implementation("maven.modrinth:admiral:${admiral_version}+fabric"))
+    include(implementation("de.maxhenkel.admiral:admiral-fabric:${admiral_version}"))
 }
 
 processResources {

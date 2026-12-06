@@ -1,2 +1,1 @@
-- Switch to `fabric-permission-api-v1`
-- Updated to 26.3
+- Updated to 26.4

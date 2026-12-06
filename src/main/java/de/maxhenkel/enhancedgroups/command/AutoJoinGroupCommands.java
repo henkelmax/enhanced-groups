@@ -2,11 +2,8 @@ package de.maxhenkel.enhancedgroups.command;
 
 import com.mojang.brigadier.context.CommandContext;
 import com.mojang.brigadier.exceptions.CommandSyntaxException;
-import de.maxhenkel.admiral.annotations.Command;
-import de.maxhenkel.admiral.annotations.Name;
-import de.maxhenkel.admiral.annotations.OptionalArgument;
-import de.maxhenkel.admiral.annotations.RequiresPermission;
-import de.maxhenkel.enhancedgroups.EnhancedGroupPermissionManager;
+import de.maxhenkel.admiral.annotations.*;
+import de.maxhenkel.enhancedgroups.EnhancedGroupPermissions;
 import de.maxhenkel.enhancedgroups.EnhancedGroups;
 import de.maxhenkel.enhancedgroups.config.PersistentGroup;
 import net.minecraft.commands.CommandSourceStack;
@@ -16,8 +13,8 @@ import net.minecraft.server.level.ServerPlayer;
 import javax.annotation.Nullable;
 import java.util.UUID;
 
-@RequiresPermission(EnhancedGroupPermissionManager.AUTO_JOIN_GROUP_PERMISSION_STRING)
 @Command(AutoJoinGroupCommands.AUTOJOINGROUP_COMMAND)
+@RequiresFabricPermission(value = EnhancedGroupPermissions.AUTO_JOIN_GROUP_PERMISSION_STRING, level = 0)
 public class AutoJoinGroupCommands {
 
     public static final String AUTOJOINGROUP_COMMAND = "autojoingroup";

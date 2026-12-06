@@ -2,11 +2,8 @@ package de.maxhenkel.enhancedgroups.command;
 
 import com.mojang.brigadier.context.CommandContext;
 import com.mojang.brigadier.exceptions.CommandSyntaxException;
-import de.maxhenkel.admiral.annotations.Command;
-import de.maxhenkel.admiral.annotations.Name;
-import de.maxhenkel.admiral.annotations.OptionalArgument;
-import de.maxhenkel.admiral.annotations.RequiresPermission;
-import de.maxhenkel.enhancedgroups.EnhancedGroupPermissionManager;
+import de.maxhenkel.admiral.annotations.*;
+import de.maxhenkel.enhancedgroups.EnhancedGroupPermissions;
 import de.maxhenkel.enhancedgroups.EnhancedGroups;
 import de.maxhenkel.enhancedgroups.EnhancedGroupsVoicechatPlugin;
 import de.maxhenkel.enhancedgroups.config.PersistentGroup;
@@ -22,8 +19,8 @@ import java.util.List;
 import java.util.Optional;
 import java.util.UUID;
 
-@RequiresPermission(EnhancedGroupPermissionManager.PERSISTENT_GROUP_PERMISSION_STRING)
 @Command(PersistentGroupCommands.PERSISTENTGROUP_COMMAND)
+@RequiresFabricPermission(value = EnhancedGroupPermissions.PERSISTENT_GROUP_PERMISSION_STRING, level = 2)
 public class PersistentGroupCommands {
 
     public static final String PERSISTENTGROUP_COMMAND = "persistentgroup";
